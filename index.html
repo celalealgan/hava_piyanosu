@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Hava Piyanosu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app" data-step="1">
+    <header class="top">
+      <div class="title">
+        <h1><span class="note-ico">♫</span>HAVA PİYANOSU<em>: Bu piyano öğreniyor mu?</em></h1>
+        <p>Akıllı görünen her sistem yapay zekâ olmayabilir. Mesafe sensörü, eşik değeri ve kural tabanlı çalışma mantığını keşfet.</p>
+      </div>
+      <div class="conn" id="conn"><span class="dot"></span><span id="connText">Hazırlanıyor</span></div>
+    </header>
+
+    <main class="stage">
+      <section class="panel piano" aria-label="Piyano">
+        <div class="keys-wrap">
+          <div class="keys" id="keys"></div>
+          <div class="zones" id="zones" hidden>
+            <div class="zone" data-z="0"><i class="prog"></i><b></b><small>Elini bu tarafa yaklaştır ve tut</small></div>
+            <div class="zone" data-z="1"><i class="prog"></i><b></b><small>Elini bu tarafa yaklaştır ve tut</small></div>
+          </div>
+        </div>
+        <div class="sensors" id="sensors" aria-hidden="true"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel sensor-card" aria-live="polite">
+          <h2>MESAFE SENSÖRÜ</h2>
+          <div class="hand" aria-hidden="true">
+            <span class="palm">✋</span><span class="waves"><i></i><i></i><i></i></span>
+          </div>
+          <div class="readout">
+            <div class="row"><span>Mesafe:</span><b id="rdDist">—</b></div>
+            <div class="row row-thr"><span>Eşik:</span><b id="rdThr">15 cm</b></div>
+          </div>
+          <div class="verdict" id="verdict">Elini bir tuşa yaklaştır</div>
+        </section>
+
+        <section class="panel rule-card">
+          <span class="bulb" aria-hidden="true">💡</span>
+          <p><b>Kural:</b> El, <b id="ruleThr">15 cm</b>'den daha yakına gelince nota çalar.</p>
+        </section>
+
+        <section class="panel noai-card">
+          <span class="doc" aria-hidden="true">📄</span>
+          <p>Bu piyanoda <b>yapay zekâ yok</b>. Kuralı insanlar yazdı. Kural değişmez; <b>aynı hareket her zaman aynı sesi verir.</b></p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel task" id="task" aria-live="polite"></section>
+
+    <nav class="flow" aria-label="Adımlar">
+      <div class="f" data-f="0"><span class="ic">✋</span>DENE</div><span class="chev">›</span>
+      <div class="f" data-f="1"><span class="ic">📊</span>GÖSTERGEYE BAK</div><span class="chev">›</span>
+      <div class="f" data-f="2"><span class="ic">🔁</span>TEKRAR DENE</div><span class="chev">›</span>
+      <div class="f" data-f="3"><span class="ic">⚖️</span>KARŞILAŞTIR</div><span class="chev">›</span>
+      <div class="f" data-f="4"><span class="ic">✅</span>KARAR VER</div>
+    </nav>
+
+    <!-- Ses kilidi (tarayıcılar ilk sesi bir tıklamadan sonra çalar; kiosk modunda gerekmez) -->
+    <div class="unlock" id="unlock" hidden>
+      <div class="panel"><div class="big">🔊</div><h2>Sesi açmak için ekrana bir kez tıklayın</h2><p>(Görevli için — kiosk modunda bu ekran çıkmaz)</p></div>
+    </div>
+
+    <!-- Görevli paneli: P tuşu veya sağ alttaki ⚙ -->
+    <div class="staff" id="staff" hidden>
+      <div class="panel">
+        <h2>Görevli Paneli</h2>
+        <p id="stStatus">—</p>
+        <div class="st-row">
+          <button id="stConnect">Sensör kartına bağlan</button>
+          <button id="stSound">Ses testi</button>
+          <button id="stReset">Başa dön</button>
+        </div>
+        <label class="st-slider"><span>Eşik değeri: <b id="stThrVal">15</b> cm</span>
+          <input type="range" id="stThr" min="5" max="30" step="1" />
+        </label>
+        <div class="st-live" id="stLive"></div>
+        <p class="st-help">Kısayollar: <b>1–4</b> adım · <b>R</b> başa dön · <b>P</b> bu panel · Simülasyon: fareyi bir tuşun üstünde gezdir (aşağısı = yakın) ya da <b>A S D F G H J K</b> tuşlarını basılı tut (Shift ile: eşik üstü mesafe)</p>
+        <button id="stClose" class="close">Kapat</button>
+      </div>
+    </div>
+    <button class="gear" id="gear" title="Görevli paneli (P)">⚙</button>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
